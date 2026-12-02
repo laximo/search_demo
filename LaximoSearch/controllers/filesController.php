@@ -29,6 +29,13 @@ class filesController extends Controller
      */
     public $uploadFileUrl = '';
 
+    /**
+     * Successful row counts from offer/list, keyed by task id.
+     *
+     * @var array<int, int>
+     */
+    public $offerDetailsIndexed = [];
+
     public function show()
     {
         $format = $this->input->getString('format', false);
@@ -52,7 +59,7 @@ class filesController extends Controller
                 $this->pathway->addItem($this->getLanguage()->t('LOAD_OFFERS'), $this->createUrl('files', 'show'));
             }
 
-            $this->tasks = $tasks;
+            $this->tasks = $this->withOfferLineCounts($tasks ?: []);
             $this->errors = [];
 
             $this->uploadFileUrl = $this->createUrl('files', 'load');
@@ -62,6 +69,40 @@ class filesController extends Controller
         } catch (AccessDeniedException $ex) {
             $this->render('files', 'noaccess.twig', true, $format);
         }
+    }
+
+    /**
+     * @param array $tasks
+     * @return array
+     */
+    private function withOfferLineCounts(array $tasks): array
+    {
+        $result = [];
+
+        foreach ($tasks as $task) {
+            $item = [
+                'id' => $task->id,
+                'state' => $task->state,
+                'createdTime' => $task->createdTime,
+                'lastModifiedTime' => $task->lastModifiedTime,
+                'linesProcessed' => $task->linesProcessed,
+                'error' => $task->error,
+                'sourceFile' => $task->sourceFile,
+                'errorFileExists' => $task->errorFileExists,
+                'detailsIndexed' => null,
+                'linesFailed' => null,
+            ];
+
+            if (array_key_exists($task->id, $this->offerDetailsIndexed)) {
+                $indexed = $this->offerDetailsIndexed[$task->id];
+                $item['detailsIndexed'] = $indexed;
+                $item['linesFailed'] = (int)$task->linesProcessed - $indexed;
+            }
+
+            $result[] = $item;
+        }
+
+        return $result;
     }
 
     public function downloadDemo()

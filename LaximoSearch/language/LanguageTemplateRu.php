@@ -49,6 +49,8 @@ abstract class LanguageTemplateRu extends LanguageTemplate
         'FILE_TABLE_COLUMN_NAME' => 'Название',
         'FILE_TABLE_COLUMN_STATE' => 'Прогресс',
         'FILE_TABLE_COLUMN_LINES' => 'Строк загружено',
+        'FILE_TABLE_COLUMN_LINES_OK' => 'Успешных',
+        'FILE_TABLE_COLUMN_LINES_FAIL' => 'Неуспешных',
         'FILE_TABLE_COLUMN_CREATED' => 'Дата создания',
         'FILE_TABLE_COLUMN_MODIFIED' => 'Дата изменения',
         'FILE_TABLE_COLUMN_ERRORS' => 'Ошибки',

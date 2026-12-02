@@ -61,6 +61,8 @@ abstract class LanguageTemplateEn extends LanguageTemplate
         'FILE_TABLE_COLUMN_NAME' => 'Name',
         'FILE_TABLE_COLUMN_STATE' => 'State',
         'FILE_TABLE_COLUMN_LINES' => 'Rows processed',
+        'FILE_TABLE_COLUMN_LINES_OK' => 'Succeeded',
+        'FILE_TABLE_COLUMN_LINES_FAIL' => 'Failed',
         'FILE_TABLE_COLUMN_CREATED' => 'Created',
         'FILE_TABLE_COLUMN_MODIFIED' => 'Changed',
         'FILE_TABLE_COLUMN_ERRORS' => 'Errors',

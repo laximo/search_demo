@@ -9,6 +9,8 @@
                 </td>
                 <td>{{ ('TASK_' ~ task.state|upper)|t }}</td>
                 <td>{% if task.linesProcessed > 0 %}{{ task.linesProcessed | number_format(0, '.', '&nbsp;')|raw }}{% endif %}</td>
+                <td>{% if task.linesProcessed > 0 and task.detailsIndexed is not null %}{{ task.detailsIndexed | number_format(0, '.', '&nbsp;')|raw }}{% endif %}</td>
+                <td>{% if task.linesProcessed > 0 and task.detailsIndexed is not null %}{{ task.linesFailed | number_format(0, '.', '&nbsp;')|raw }}{% endif %}</td>
                 <td>{{ task.createdTime|date('d-m-Y H:i:s') }}</td>
                 <td>{{ task.lastModifiedTime|date('d-m-Y H:i:s') }}</td>
                 <td>
@@ -22,7 +24,7 @@
         {% endfor %}
     {% else %}
         <tr>
-            <td colspan="5">{{ 'NOTHING_FOUND'|t }}</td>
+            <td colspan="8">{{ 'NOTHING_FOUND'|t }}</td>
         </tr>
     {% endif %}
     </tbody>
